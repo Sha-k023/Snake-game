@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>蛇の庭</title>
+<meta name="search" content="ブラウザで遊べる蛇ゲーム（スネークゲーム）。果物を食べて蛇を伸ばし、コンボや金の実で得点を競う。難易度と壁抜けを選べて、キーボードとスワイプに対応。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home">
+<div class="mascot" aria-hidden="true"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i></div>
+<h1>蛇の庭</h1>
+<p>最高記録 <b id="hbest">0</b></p>
+<div class="opts" id="hopts"></div>
+<button id="hplay">プレイ</button>
+<button id="demo">AIのお手本を見る</button>
+<p>矢印キー / WASD / スワイプで移動</p>
+</div>
+<main>
+<header><h1>蛇の庭</h1><div>得点 <b id="score">0</b></div></header>
+<div class="row"><span id="info">レベル 1</span><span>最高記録 <span id="best">0</span></span></div>
+<div class="stage">
+<canvas id="c" aria-label="ゲーム盤"></canvas>
+<div class="over" id="over">
+<h2 id="title">食べて、伸びて、生きのびる</h2>
+<p id="msg">矢印キー / WASD / スワイプで移動<br>果物を食べて、どこまで伸びられる？<br>「アイテム」モードではコンボや特殊効果も</p>
+<button id="go">はじめる</button>
+<button id="back">タイトルへ</button>
+</div>
+</div>
+<div class="opts">
+<select id="mode" aria-label="モード"><option value="0">シンプル</option><option value="1">アイテム</option></select>
+<select id="spd" aria-label="速さ"><option value="170">ゆったり</option><option value="125" selected>ふつう</option><option value="85">激辛</option></select>
+<select id="wall" aria-label="壁"><option value="0">壁あり</option><option value="1">壁抜け</option></select>
+<button id="pause">一時停止</button>
+<button id="snd">音：あり</button>
+</div>
+<div class="pad">
+<span></span><button data-d="0,-1" aria-label="上">▲</button><span></span>
+<button data-d="-1,0" aria-label="左">◀</button><button data-d="0,1" aria-label="下">▼</button><button data-d="1,0" aria-label="右">▶</button>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
